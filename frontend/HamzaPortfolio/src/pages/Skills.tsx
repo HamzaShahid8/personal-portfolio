@@ -20,9 +20,10 @@ export const Skills: React.FC = () => {
     { name: 'PostgreSQL / SQL', category: 'backend', level: 85, description: 'Database Schema Design, Indexing, Query Optimization' },
     { name: 'Tailwind CSS', category: 'frontend', level: 90, description: 'Responsive Layouts, Custom UI Systems, Dark Themes' },
     { name: 'Docker & Microservices', category: 'devops', level: 80, description: 'Containerization, Multi-container Setup, Environment Consistency' },
+    { name: 'AWS Cloud', category: 'devops', level: 75, description: 'EC2 Deployment, S3 Object Storage, IAM, RDS, Cloud Infrastructure' },
     { name: 'Git / GitHub Workflow', category: 'tools', level: 90, description: 'Version Control, Branching Strategies, CI/CD Actions' },
     { name: 'RESTful API Architecture', category: 'backend', level: 95, description: 'Scalable Endpoints, Auth (JWT/OAuth), Data Validation' }
-  ];
+];
 
   const categories = [
     { id: 'all', label: 'All Skills', icon: Terminal },
