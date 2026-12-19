@@ -45,20 +45,25 @@ export const en = {
     ]
   },
   stack: {
-    title: 'Building Across the Modern Software Stack',
-    items: [
-      'Python',
-      'Django',
-      'Django REST Framework',
-      'FastAPI',
-      'PostgreSQL',
-      'Redis',
-      'React',
-      'AI Integration',
-      'API Architecture',
-      'SaaS Development'
-    ]
-  },
+  title: 'Building Across the Modern Software Stack',
+  items: [
+    'Python',
+    'Django',
+    'Django REST Framework',
+    'FastAPI',
+    'ASP.NET Core',
+    'PostgreSQL',
+    'Redis',
+    'React',
+    'AI Integration',
+    'AI Automation',
+    'n8n Workflow Automation',
+    'Retrieval-Augmented Generation (RAG)',
+    'LLM Integration',
+    'API Architecture',
+    'SaaS Development'
+  ]
+},
   build: {
     eyebrow: 'Capabilities',
     title: 'What I Build',
