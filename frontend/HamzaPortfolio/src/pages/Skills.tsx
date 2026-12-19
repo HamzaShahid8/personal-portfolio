@@ -1,3 +1,4 @@
+
 import React, { useState } from 'react';
 import { Terminal, Server, Layout, Cpu, Wrench, CheckCircle2 } from 'lucide-react';
 import { useLanguage } from '../contexts/LanguageContext';
@@ -5,7 +6,7 @@ import { useLanguage } from '../contexts/LanguageContext';
 interface Skill {
   name: string;
   category: 'backend' | 'frontend' | 'tools' | 'devops';
-  level: number; // 0 to 100
+  level: number;
   description: string;
 }
 
@@ -14,39 +15,141 @@ export const Skills: React.FC = () => {
   const [activeTab, setActiveTab] = useState<string>('all');
 
   const skillsData: Skill[] = [
-    { name: 'Python / Django', category: 'backend', level: 92, description: 'REST APIs, ORM Optimization, Custom Architecture' },
-    { name: 'FastAPI', category: 'backend', level: 88, description: 'High-performance Async APIs, Pydantic, Swagger Documentation' },
-    { name: 'React.js / TypeScript', category: 'frontend', level: 85, description: 'Modern Component Design, State Management, Custom Hooks' },
-    { name: 'PostgreSQL / SQL', category: 'backend', level: 85, description: 'Database Schema Design, Indexing, Query Optimization' },
-    { name: 'Tailwind CSS', category: 'frontend', level: 90, description: 'Responsive Layouts, Custom UI Systems, Dark Themes' },
-    { name: 'Docker & Microservices', category: 'devops', level: 80, description: 'Containerization, Multi-container Setup, Environment Consistency' },
-    { name: 'AWS Cloud', category: 'devops', level: 75, description: 'EC2 Deployment, S3 Object Storage, IAM, RDS, Cloud Infrastructure' },
-    { name: 'Git / GitHub Workflow', category: 'tools', level: 90, description: 'Version Control, Branching Strategies, CI/CD Actions' },
-    { name: 'RESTful API Architecture', category: 'backend', level: 95, description: 'Scalable Endpoints, Auth (JWT/OAuth), Data Validation' }
-];
+    // Backend Engineering
+    {
+      name: 'Python / Django',
+      category: 'backend',
+      level: 92,
+      description: 'REST APIs, ORM Optimization, Custom Architecture'
+    },
+    {
+      name: 'Django REST Framework',
+      category: 'backend',
+      level: 90,
+      description: 'RESTful API Development, JWT Authentication, Serializers, Permissions'
+    },
+    {
+      name: 'FastAPI',
+      category: 'backend',
+      level: 88,
+      description: 'High-performance Async APIs, Pydantic, Swagger Documentation'
+    },
+    {
+      name: 'ASP.NET Core',
+      category: 'backend',
+      level: 80,
+      description: 'Web API Development, Entity Framework Core, Dependency Injection, Middleware'
+    },
+    {
+      name: 'PostgreSQL / SQL',
+      category: 'backend',
+      level: 85,
+      description: 'Database Schema Design, Indexing, Query Optimization, Partitioning'
+    },
+    {
+      name: 'Redis',
+      category: 'backend',
+      level: 82,
+      description: 'Caching, Data Structures, Distributed Locking, Performance Optimization'
+    },
+    {
+      name: 'RESTful API Architecture',
+      category: 'backend',
+      level: 95,
+      description: 'Scalable Endpoints, Authentication (JWT/OAuth), Data Validation'
+    },
+
+    // Frontend Engineering
+    {
+      name: 'React.js / TypeScript',
+      category: 'frontend',
+      level: 85,
+      description: 'Modern Component Design, State Management, Custom Hooks'
+    },
+    {
+      name: 'Tailwind CSS',
+      category: 'frontend',
+      level: 90,
+      description: 'Responsive Layouts, Custom UI Systems, Dark Themes'
+    },
+
+    // AI Engineering & Automation
+    {
+      name: 'AI Integration & LLM Engineering',
+      category: 'tools',
+      level: 80,
+      description: 'LLM APIs, Prompt Engineering, Structured Outputs, AI-powered Applications'
+    },
+    {
+      name: 'AI Automation & Workflow Orchestration',
+      category: 'tools',
+      level: 80,
+      description: 'Intelligent Workflows, API Integrations, Event-driven Automation'
+    },
+    {
+      name: 'n8n Workflow Automation',
+      category: 'tools',
+      level: 80,
+      description: 'Workflow Design, Triggers, Webhooks, API Integrations, Automation Pipelines'
+    },
+    {
+      name: 'Retrieval-Augmented Generation (RAG)',
+      category: 'tools',
+      level: 75,
+      description: 'Knowledge Retrieval, Semantic Search, Vector Databases, Context-aware AI'
+    },
+    {
+      name: 'AI Agent Development',
+      category: 'tools',
+      level: 75,
+      description: 'Tool Calling, Agent Workflows, Context Management, Intelligent Task Execution'
+    },
+
+    // DevOps & Cloud Engineering
+    {
+      name: 'Docker & Microservices',
+      category: 'devops',
+      level: 80,
+      description: 'Containerization, Multi-container Setup, Environment Consistency'
+    },
+    {
+      name: 'AWS Cloud',
+      category: 'devops',
+      level: 75,
+      description: 'EC2 Deployment, S3 Object Storage, IAM, RDS, Cloud Infrastructure'
+    },
+
+    // Tools & Development Workflows
+    {
+      name: 'Git / GitHub Workflow',
+      category: 'tools',
+      level: 90,
+      description: 'Version Control, Branching Strategies, CI/CD Actions'
+    }
+  ];
 
   const categories = [
     { id: 'all', label: 'All Skills', icon: Terminal },
     { id: 'backend', label: 'Backend Engineering', icon: Server },
     { id: 'frontend', label: 'Frontend & UI', icon: Layout },
     { id: 'devops', label: 'DevOps & Architecture', icon: Cpu },
-    { id: 'tools', label: 'Tools & Workflows', icon: Wrench },
+    { id: 'tools', label: 'AI, Automation & Tools', icon: Wrench },
   ];
 
-  const filteredSkills = activeTab === 'all' 
-    ? skillsData 
+  const filteredSkills = activeTab === 'all'
+    ? skillsData
     : skillsData.filter(skill => skill.category === activeTab);
 
   return (
     <section id="skills" className="py-24 bg-black text-neutral-100 relative overflow-hidden border-t border-neutral-800/80 min-h-screen">
-      
+
       {/* Background Overlay Effects (Exact Match with Site Theme) */}
       <div className="absolute inset-0 bg-[radial-gradient(#262626_1px,transparent_1px)] [background-size:16px_16px] opacity-40 pointer-events-none" />
       <div className="absolute inset-0 bg-[linear-gradient(to_right,#1f1f1f_1px,transparent_1px)] bg-[size:4rem] opacity-25 pointer-events-none" />
       <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top,transparent_20%,#000_85%)] pointer-events-none" />
 
       <div className="max-w-6xl mx-auto px-6 relative z-10">
-        
+
         {/* Header */}
         <div className="max-w-2xl mb-12">
           <div className="flex items-center gap-2 mb-4">
@@ -55,11 +158,13 @@ export const Skills: React.FC = () => {
               {t.skills?.eyebrow || "TECHNICAL CAPABILITIES"}
             </span>
           </div>
+
           <h2 className="text-4xl md:text-5xl font-bold text-white tracking-tight mb-4 leading-tight">
             {t.skills?.title || "Architecting Robust Digital Solutions."}
           </h2>
+
           <p className="text-neutral-400 text-lg leading-relaxed">
-            {t.skills?.body || "A comprehensive overview of my core engineering toolkit, specialized frameworks, and production-proven tech stack."}
+            {t.skills?.body || "A comprehensive overview of my core engineering toolkit, specialized frameworks, AI technologies, automation systems, and cloud infrastructure."}
           </p>
         </div>
 
@@ -68,6 +173,7 @@ export const Skills: React.FC = () => {
           {categories.map((cat) => {
             const IconComponent = cat.icon;
             const isActive = activeTab === cat.id;
+
             return (
               <button
                 key={cat.id}
@@ -99,6 +205,7 @@ export const Skills: React.FC = () => {
                     {skill.name}
                   </h3>
                 </div>
+
                 <span className="text-xs font-mono text-neutral-400 bg-neutral-800/80 px-2.5 py-1 rounded-md border border-neutral-700/50">
                   {skill.level}%
                 </span>
